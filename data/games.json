@@ -1,0 +1,11 @@
+[
+  {
+    "id": "dead-signal",
+    "name": "DEAD SIGNAL",
+    "description": "10-player survival multiplayer prototype",
+    "repository": "YOUR_GITHUB_USERNAME/dead-signal",
+    "asset_name": "dead-signal-windows.zip",
+    "install_dir": "DeadSignal",
+    "executable": "dead_signal.py"
+  }
+]
