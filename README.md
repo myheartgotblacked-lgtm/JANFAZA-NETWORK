@@ -1,23 +1,23 @@
 # JANFAZA NETWORK
 
-A Windows game launcher focused only on downloading and updating games from GitHub Releases.
+A Windows game launcher that installs, updates and runs games from GitHub Releases.
 
 ## Run
-```bat
-py -m pip install -r requirements.txt
-py main.py
-```
+Double-click `RUN.bat` (requires Python 3.9+).
 
 ## Configure DEAD SIGNAL
-Edit `data/games.json` or use the repository field in the app. Replace `YOUR_GITHUB_USERNAME/dead-signal` with the real public GitHub repository.
+Press **REPOSITORY** in the app, or edit `data/games.json`.
 
-Create a GitHub Release and attach an asset named exactly `dead-signal-windows.zip`.
-The archive should contain `dead_signal.py` and its game files at the archive root.
+Create a public GitHub Release with an asset named exactly `dead-signal-windows.zip`
+containing `dead_signal.py` and its files.
 
-The launcher downloads the latest release asset, checks the ZIP structure against path traversal, stages extraction, then replaces the installed game folder. It currently downloads the latest release rather than performing binary delta updates.
+Folders or files listed in `"keep"` (for example `["saves"]`) survive updates.
+Add this field to an existing `data/games.json` if you need it.
 
 ## Build EXE
 ```bat
 py -m pip install pyinstaller
-pyinstaller --noconfirm --onefile --windowed --name JANFAZA-NETWORK main.py
+py -m PyInstaller --noconfirm --onefile --windowed --name JANFAZA-NETWORK main.py
 ```
+Move the EXE out of `dist` into its own folder. `data` and `Games` are created next to it.
+Python games still need Python installed on the player's PC.
